@@ -15,7 +15,10 @@ export const links = () => [
     type: 'font/woff2',
     crossOrigin: 'anonymous' as const,
   },
-  { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+  // The PNG is for browsers that do not support an SVG icon.
+  { rel: 'icon', href: '/icon.png', type: 'image/png', sizes: '96x96' },
+  { rel: 'icon', href: '/icon.svg', type: 'image/svg+xml', sizes: 'any' },
+  { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
 ];
 
 export function Layout({ children }: { children: ReactNode }) {

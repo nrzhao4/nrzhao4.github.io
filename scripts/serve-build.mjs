@@ -13,6 +13,7 @@ const types = {
   '.jpg': 'image/jpeg',
   '.js': 'text/javascript',
   '.svg': 'image/svg+xml',
+  '.png': 'image/png',
   '.txt': 'text/plain',
   '.webp': 'image/webp',
   '.woff2': 'font/woff2',

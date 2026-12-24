@@ -5,7 +5,10 @@ import styles from './page-heading.module.css';
 type PageHeadingProps = {
   children: string;
   /** Each underline is drawn to fit its word. */
-  underline: Extract<DrawingName, 'underlineWork' | 'underlineProjects'>;
+  underline: Extract<
+    DrawingName,
+    'underlineAbout' | 'underlineWork' | 'underlineProjects'
+  >;
 };
 
 export function PageHeading({ children, underline }: PageHeadingProps) {

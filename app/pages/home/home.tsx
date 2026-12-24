@@ -11,7 +11,7 @@ export default function HomePage() {
   return (
     <main id="content" data-smooth-scroll>
       <Landing />
-      <section id="about" className={styles.about}>
+      <section id="description" className={styles.summary}>
         <h2 className={styles.statement}>
           {site.statement.map((line, index) => (
             <span key={line} className={styles.line}>

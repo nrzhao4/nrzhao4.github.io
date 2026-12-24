@@ -42,7 +42,7 @@ export function Landing() {
         <Crayon name="scribbleShort" className={styles.scribbleShort} />
       </div>
       <p className={styles.location}>{site.location}</p>
-      <Link to="/#about" className={styles.scroll}>
+      <Link to="/#description" className={styles.scroll}>
         Scroll down
       </Link>
     </section>

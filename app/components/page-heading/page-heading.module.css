@@ -9,11 +9,16 @@
   text-transform: uppercase;
 }
 
+.underlineAbout,
 .underlineWork,
 .underlineProjects {
   position: absolute;
   top: calc(100% + 0.11em);
   left: 0;
+}
+
+.underlineAbout {
+  width: 3.273em;
 }
 
 .underlineWork {

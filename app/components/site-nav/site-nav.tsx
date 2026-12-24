@@ -12,9 +12,9 @@ function PageLinks({ onChoose }: { onChoose?: () => void }) {
       <NavLink to="/" end {...props}>
         Home{slash}
       </NavLink>
-      <Link to="/#about" {...props}>
+      <NavLink to="/about" {...props}>
         About{slash}
-      </Link>
+      </NavLink>
       <NavLink to="/work" {...props}>
         Work{slash}
       </NavLink>

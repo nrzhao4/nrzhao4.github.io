@@ -16,6 +16,7 @@ npm run dev
 | What                                      | Where                     |
 | ----------------------------------------- | ------------------------- |
 | Description, location and contact link    | `app/content/site.ts`     |
+| About page                                | `app/content/about.ts`    |
 | Work cards                                | `app/content/work.ts`     |
 | Project cards                             | `app/content/projects.ts` |
 | Colors, type sizes, spacing and motion    | `app/styles/tokens.css`   |

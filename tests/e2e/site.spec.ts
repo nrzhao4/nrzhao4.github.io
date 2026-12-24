@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 const pages = [
   { path: '/', title: 'Nina Zhao | Software engineer', heading: 'Nina Zhao' },
+  { path: '/about/', title: 'About | Nina Zhao', heading: 'About' },
   { path: '/work/', title: 'Work | Nina Zhao', heading: 'Work' },
   { path: '/projects/', title: 'Projects | Nina Zhao', heading: 'Projects' },
 ];
@@ -63,7 +64,8 @@ test('the menu moves between pages', async ({ page }) => {
   await chooseFromMenu(page, 'Projects');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Projects');
   await chooseFromMenu(page, 'About');
-  await expect(page.getByText('Currently based in')).toBeInViewport();
+  await expect(page).toHaveURL(/\/about\/?$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('About');
 });
 
 test('the phone menu closes with Escape', async ({ page }) => {

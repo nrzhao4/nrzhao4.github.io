@@ -7,8 +7,8 @@ export function ChevronLink({ to, children }: ChevronLinkProps) {
   return (
     <Link to={to} className={styles.link}>
       {children}
-      <svg aria-hidden="true" viewBox="0 0 36 18" className={styles.chevron}>
-        <path d="M3 3l15 12L33 3" />
+      <svg aria-hidden="true" viewBox="0 0 10 16" className={styles.chevron}>
+        <path d="M2 2l6 6-6 6" />
       </svg>
     </Link>
   );

@@ -42,11 +42,6 @@
   text-wrap: balance;
 }
 
-.location {
-  color: var(--color-ink-soft);
-  font-size: var(--text-body);
-}
-
 .more {
   position: absolute;
   bottom: 1.5rem;

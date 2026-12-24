@@ -82,7 +82,7 @@ test('scroll down leads to the description, and the chevron to Work', async ({
 }) => {
   await open(page, '/');
   await page.getByRole('link', { name: 'Scroll down' }).click();
-  await expect(page.getByText('Currently based in')).toBeInViewport();
+  await expect(page.getByText('Experienced in building')).toBeInViewport();
   await page.getByRole('link', { name: 'More about my work' }).click();
   await expect(page).toHaveURL(/\/work\/?$/);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);

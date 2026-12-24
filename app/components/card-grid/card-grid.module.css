@@ -1,6 +1,6 @@
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, var(--card-width));
+  grid-template-columns: minmax(0, 1fr);
   row-gap: var(--card-gap-block);
 }
 

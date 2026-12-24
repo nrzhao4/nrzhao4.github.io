@@ -1,6 +1,6 @@
 import type { CardContent } from './types';
 
-// Text in [square brackets] is a placeholder. The site cannot be published until it is replaced.
+// Text in [square brackets] is a placeholder. Visitors see it as written until it is replaced.
 const skills = ['[Skill or topic]', '[Skill or topic]', '[Skill or topic]'];
 const summary =
   '[A short summary of the role: what the product does, what you built and what changed because of it. Two or three sentences fit here.]';

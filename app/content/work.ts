@@ -16,7 +16,7 @@ export const work: readonly CardContent[] = [
   },
   {
     id: 'smartex',
-    name: 'Smartex',
+    name: 'Smartex.ai',
     subtitle: '[Your role], AI-powered manufacturing startup',
     photo: null,
     skills,

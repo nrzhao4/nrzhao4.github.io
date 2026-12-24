@@ -1,0 +1,13 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--card-gap-block);
+}
+
+@media (width >= 48rem) {
+  /* The wide middle gap from the design, narrowing on smaller screens to keep the cards readable. */
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: max(2.5rem, min(25vw, 62.5vw - 33.75rem));
+  }
+}

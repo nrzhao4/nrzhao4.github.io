@@ -1,0 +1,22 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding: var(--gutter);
+  text-align: center;
+}
+
+.heading {
+  font-size: var(--text-statement);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.link {
+  text-decoration: underline;
+}

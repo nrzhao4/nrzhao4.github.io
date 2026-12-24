@@ -1,0 +1,25 @@
+.heading {
+  position: relative;
+  width: fit-content;
+  margin-bottom: var(--heading-gap);
+  font-size: var(--text-heading);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-display);
+  line-height: 0.8;
+  text-transform: uppercase;
+}
+
+.underlineWork,
+.underlineProjects {
+  position: absolute;
+  top: calc(100% + 0.11em);
+  left: 0;
+}
+
+.underlineWork {
+  width: 2.906em;
+}
+
+.underlineProjects {
+  width: 4.781em;
+}

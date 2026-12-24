@@ -1,0 +1,12 @@
+.mark {
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-crayon);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.definitions {
+  position: absolute;
+}

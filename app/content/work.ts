@@ -7,16 +7,16 @@ const summary =
 
 export const work: readonly CardContent[] = [
   {
-    id: 'fintech',
-    name: '[Company name]',
+    id: 'teya',
+    name: 'Teya',
     subtitle: '[Your role], fintech',
     photo: null,
     skills,
     summary,
   },
   {
-    id: 'manufacturing',
-    name: '[Company name]',
+    id: 'smartex',
+    name: 'Smartex',
     subtitle: '[Your role], AI-powered manufacturing startup',
     photo: null,
     skills,

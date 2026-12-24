@@ -1,0 +1,4 @@
+.note {
+  font-size: var(--text-lead);
+  letter-spacing: var(--tracking-title);
+}

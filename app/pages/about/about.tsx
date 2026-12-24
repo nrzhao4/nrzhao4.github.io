@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { PageHeading } from '~/components/page-heading/page-heading';
 import { about } from '~/content/about';
 import { pageMeta } from '~/content/meta';
@@ -16,8 +17,18 @@ export default function AboutPage() {
     <main id="content" className={page.page}>
       <PageHeading underline="underlineAbout">About</PageHeading>
       <div className={styles.text}>
-        {about.paragraphs.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
+        {about.map((paragraph, index) => (
+          <p key={index}>
+            {paragraph.map((part) =>
+              typeof part === 'string' ? (
+                part
+              ) : (
+                <Link key={part.to} to={part.to}>
+                  {part.text}
+                </Link>
+              ),
+            )}
+          </p>
         ))}
       </div>
     </main>

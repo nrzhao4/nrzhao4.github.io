@@ -5,7 +5,7 @@ const pages = [
   { path: '/', title: 'Nina Zhao | Software engineer', heading: 'Nina Zhao' },
   { path: '/about/', title: 'About | Nina Zhao', heading: 'About' },
   { path: '/work/', title: 'Work | Nina Zhao', heading: 'Work' },
-  { path: '/projects/', title: 'Projects | Nina Zhao', heading: 'Projects' },
+  { path: '/blog/', title: 'Blog | Nina Zhao', heading: 'Blog' },
 ];
 
 const isPhone = (page: Page) => (page.viewportSize()?.width ?? 0) < 768;
@@ -61,8 +61,8 @@ test('the menu moves between pages', async ({ page }) => {
   await chooseFromMenu(page, 'Work');
   await expect(page).toHaveURL(/\/work\/?$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Work');
-  await chooseFromMenu(page, 'Projects');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Projects');
+  await chooseFromMenu(page, 'Blog');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Blog');
   await chooseFromMenu(page, 'About');
   await expect(page).toHaveURL(/\/about\/?$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('About');
@@ -88,8 +88,18 @@ test('scroll down leads to the description, and the chevron to Work', async ({
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
 
+test('the About text links to Work and the blog', async ({ page }) => {
+  await open(page, '/about/');
+  const text = page.getByRole('main');
+  await text.getByRole('link', { name: 'here' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Work');
+  await page.goBack();
+  await text.getByRole('link', { name: 'my blog page' }).click();
+  await expect(page.getByText('Coming soon...stay tuned')).toBeVisible();
+});
+
 test('a card turns over', async ({ page }) => {
-  await open(page, '/projects/');
+  await open(page, '/work/');
   const button = page.getByRole('button', { name: /^Turn over/ }).first();
   const turner = page.locator('[data-turned] > div').first();
   await expect(turner).toHaveCSS('transform', 'none');
@@ -108,7 +118,7 @@ test('a card turns over with the keyboard', async ({ page, browserName }) => {
     isPhone(page) || browserName === 'webkit',
     'Phones have no Tab key, and Safari skips buttons with Tab unless a setting is on.',
   );
-  await open(page, '/projects/');
+  await open(page, '/work/');
   const turner = page.locator('[data-turned] > div').first();
   const button = page.getByRole('button', { name: /^Turn over/ }).first();
   for (let i = 0; i < 10; i += 1) {
@@ -121,7 +131,7 @@ test('a card turns over with the keyboard', async ({ page, browserName }) => {
 
 test('motion switches off for people who ask for less', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/projects/');
+  await page.goto('/work/');
   await expect(page.locator('[data-turned] > div').first()).toHaveCSS(
     'transition-duration',
     '0s',

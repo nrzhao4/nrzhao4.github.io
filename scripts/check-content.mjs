@@ -1,12 +1,7 @@
 // Stops the site from going live while any page still shows a [Placeholder].
 import { readFile } from 'node:fs/promises';
 
-const pages = [
-  'index.html',
-  'about/index.html',
-  'work/index.html',
-  'projects/index.html',
-];
+const pages = ['index.html', 'about/index.html', 'work/index.html', 'blog/index.html'];
 let missing = 0;
 for (const page of pages) {
   const html = await readFile(

@@ -11,7 +11,7 @@
 
 .underlineAbout,
 .underlineWork,
-.underlineProjects {
+.underlineBlog {
   position: absolute;
   top: calc(100% + 0.11em);
   left: 0;
@@ -25,6 +25,6 @@
   width: 2.906em;
 }
 
-.underlineProjects {
-  width: 4.781em;
+.underlineBlog {
+  width: 2.516em;
 }

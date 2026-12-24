@@ -21,7 +21,7 @@
   --text-card: clamp(1.0625rem, 1.08rem + 0.19vw, 1.25rem);
   --text-lead: clamp(1.0625rem, 1.03rem + 0.38vw, 1.5rem);
   --text-statement: min(9vw, 2.04rem + 1.07vw);
-  --text-heading: min(16.4vw, 2.51rem + 6.1vw);
+  --text-heading: calc(2.26rem + 3.05vw);
   --text-menu: min(14vw, 3.5rem);
   --tracking-body: -0.01em;
   --tracking-title: -0.02em;

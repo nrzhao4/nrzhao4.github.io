@@ -1,0 +1,99 @@
+/* The set width stops the minimum height from widening the card through its aspect ratio. */
+.card {
+  position: relative;
+  width: 100%;
+  min-height: 21.25rem;
+  aspect-ratio: 5 / 4;
+  perspective: 1600px;
+}
+
+.turner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform var(--turn-duration) var(--turn-easing);
+}
+
+.front,
+.back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.front {
+  display: grid;
+  place-items: center;
+  background: var(--color-photo-empty);
+  font-size: var(--text-small);
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.back {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: var(--card-padding);
+  background: var(--color-card-back);
+  color: var(--color-card-back-text);
+  transform: rotateY(180deg);
+}
+
+.skills {
+  margin-top: -0.5625rem;
+  font-size: var(--text-small);
+}
+
+.skills li {
+  padding-block: 0.5625rem;
+  border-bottom: 1px solid var(--color-card-line);
+}
+
+.summary {
+  font-size: var(--text-card);
+  line-height: 1.35;
+}
+
+.button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+}
+
+.card[data-turned='true'] .turner,
+.card:has(.button:focus-visible) .turner {
+  transform: rotateY(180deg);
+}
+
+@media (hover: hover) {
+  .card:hover .turner {
+    transform: rotateY(180deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turner {
+    transition: none;
+  }
+}
+
+.name {
+  margin-top: 1rem;
+  font-size: var(--text-title);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin-top: 0.25rem;
+  color: var(--color-ink-soft);
+  font-size: var(--text-body);
+}

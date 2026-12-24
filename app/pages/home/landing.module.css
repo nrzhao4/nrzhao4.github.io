@@ -1,0 +1,171 @@
+/*
+ * The name overlaps the photo, so both are placed from the same edges and the name's
+ * font size (1em on .stage) sets every distance. Units: cqw and cqh are 1% of .landing.
+ * Portrait screens stack the name above the photo. Landscape screens put it on the left.
+ */
+.landing {
+  position: relative;
+  height: 100svh;
+  min-height: 36rem;
+  container-type: size;
+  text-transform: uppercase;
+}
+
+.stage {
+  --photo-top: calc(5.25rem + 1.525em);
+  --photo-bottom: 4.625rem;
+  --photo-left: var(--gutter);
+  --corner-size: 0.61em;
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  font-size: 31.28cqw;
+}
+
+.photo,
+.corners {
+  position: absolute;
+  top: var(--photo-top);
+  bottom: var(--photo-bottom);
+  left: var(--photo-left);
+  width: calc(100cqw - var(--photo-left) - var(--gutter));
+  height: calc(100cqh - var(--photo-top) - var(--photo-bottom));
+}
+
+.photo {
+  object-fit: cover;
+  object-position: 67% 50%;
+}
+
+/* On portrait screens the marks stop at the photo's top edge, behind the name. */
+.corners {
+  clip-path: inset(0 -2rem -2rem);
+}
+
+.corners > * {
+  position: absolute;
+  width: var(--corner-size);
+}
+
+/* Each drawing's corner point sits 20/120 of the way in from its own edge. */
+.topLeft {
+  top: calc(var(--corner-size) / -6);
+  left: calc(var(--corner-size) / -6);
+}
+
+.topRight {
+  top: calc(var(--corner-size) / -6);
+  right: calc(var(--corner-size) / -6);
+}
+
+.bottomLeft {
+  bottom: calc(var(--corner-size) / -6);
+  left: calc(var(--corner-size) / -6);
+}
+
+.bottomRight {
+  right: calc(var(--corner-size) / -6);
+  bottom: calc(var(--corner-size) / -6);
+}
+
+.name {
+  font-size: inherit;
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-display);
+  line-height: 0.74;
+}
+
+.first,
+.last,
+.scribble,
+.scribbleShort {
+  position: absolute;
+}
+
+.first {
+  top: 5.25rem;
+  left: 26.15cqw;
+}
+
+.last {
+  top: calc(5.25rem + 0.918em);
+  left: 3.6cqw;
+}
+
+.scribble {
+  display: none;
+}
+
+.scribbleShort {
+  top: calc(5.25rem + 0.418em);
+  left: 3.1cqw;
+  width: 0.738em;
+}
+
+.location,
+.scroll {
+  position: absolute;
+  bottom: 0.75rem;
+  padding-block: 0.75rem;
+  font-size: var(--text-label);
+  line-height: 1.2;
+}
+
+.location {
+  left: var(--gutter);
+}
+
+.scroll {
+  right: var(--gutter);
+}
+
+@media (orientation: landscape) {
+  .landing {
+    min-height: 26rem;
+  }
+
+  .stage {
+    --photo-top: 5.25rem;
+    --photo-bottom: 5.25rem;
+    --photo-left: 51.4cqw;
+    --corner-size: 0.436em;
+
+    font-size: min(19.1cqw, 30.55cqh);
+  }
+
+  .photo {
+    object-position: 72.6% 50%;
+  }
+
+  .corners {
+    z-index: 1;
+    clip-path: none;
+  }
+
+  .first {
+    top: calc(50% - 0.8145em);
+    left: calc(var(--photo-left) - 1.462em);
+  }
+
+  .last {
+    top: calc(50% + 0.0945em);
+    left: calc(var(--photo-left) - 2.327em);
+  }
+
+  .scribble {
+    top: calc(50% - 0.3345em);
+    left: calc(var(--photo-left) - 2.553em);
+    display: block;
+    width: 1.062em;
+  }
+
+  .scribbleShort {
+    display: none;
+  }
+
+  .location,
+  .scroll {
+    bottom: 1.125rem;
+  }
+}

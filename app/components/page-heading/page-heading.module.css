@@ -1,0 +1,30 @@
+.heading {
+  position: relative;
+  width: fit-content;
+  margin-bottom: var(--heading-gap);
+  font-size: var(--text-heading);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-display);
+  line-height: 0.8;
+  text-transform: uppercase;
+}
+
+.underlineAbout,
+.underlineWork,
+.underlineBlog {
+  position: absolute;
+  top: calc(100% + 0.11em);
+  left: 0;
+}
+
+.underlineAbout {
+  width: 3.273em;
+}
+
+.underlineWork {
+  width: 2.906em;
+}
+
+.underlineBlog {
+  width: 2.516em;
+}

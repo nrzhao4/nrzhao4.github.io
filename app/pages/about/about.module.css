@@ -2,7 +2,7 @@
   display: grid;
   gap: 1.25em;
   max-width: 36em;
-  font-size: var(--text-card);
+  font-size: var(--text-reading);
   line-height: 1.55;
 }
 

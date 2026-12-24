@@ -5,9 +5,9 @@
 }
 
 @media (width >= 48rem) {
-  /* The wide middle gap from the design, narrowing on smaller screens to keep the cards readable. */
+  /* Small cards at the left and right edges, with all the spare space in the middle. */
   .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: max(2.5rem, min(25vw, 62.5vw - 33.75rem));
+    grid-template-columns: repeat(2, var(--card-width));
+    justify-content: space-between;
   }
 }

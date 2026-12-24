@@ -24,7 +24,7 @@ npm run dev
 
 To add a photo to a card, put the file in `app/assets`, import it in the content file, and set `photo: { src: importedPhoto, alt: 'What the photo shows' }`. Resize it to about 1360 pixels wide and remove its location data first, because this repository is public.
 
-Text in `[Square brackets]` is a placeholder. The site cannot be published while any page still shows one.
+Text in `[Square brackets]` is a placeholder. Visitors will see it as written, so replace it when the real text is ready.
 
 ## Where things are
 

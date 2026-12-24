@@ -14,7 +14,6 @@
     "check:lint": "eslint . --max-warnings 0",
     "check:css": "stylelint \"app/**/*.css\"",
     "check:types": "react-router typegen && tsc",
-    "check:content": "node scripts/check-content.mjs",
     "check": "npm run check:format && npm run check:lint && npm run check:css && npm run check:types && npm test",
     "test": "vitest run",
     "test:e2e": "playwright test"

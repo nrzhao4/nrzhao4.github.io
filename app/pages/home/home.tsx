@@ -31,7 +31,7 @@ export default function HomePage() {
         <p className={styles.description}>{site.description}</p>
         <p className={styles.location}>Currently based in {site.location}</p>
         <div className={styles.more}>
-          <ChevronLink to="/work">More about me</ChevronLink>
+          <ChevronLink to="/work">More about my work</ChevronLink>
         </div>
       </section>
     </main>
